@@ -1,5 +1,4 @@
-from distutils.version import LooseVersion
-
+from django import VERSION as DJANGO_VERSION
 from django import get_version
 
 try:
@@ -17,6 +16,4 @@ except ImportError:
 django_version = get_version()
 
 
-DJANGO_ONE_SIX = LooseVersion(django_version) < LooseVersion(
-    "1.7.0"
-) and LooseVersion(django_version) > LooseVersion("1.5.12")
+DJANGO_ONE_SIX = (1, 5, 12) < DJANGO_VERSION[:3] < (1, 7, 0)
